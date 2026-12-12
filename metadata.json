@@ -1,0 +1,6 @@
+{
+  "name": "Campus Connect AI",
+  "description": "Complete campus event discovery, registration, QR ticketing, organizer/admin management, and Gemini AI assistant platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

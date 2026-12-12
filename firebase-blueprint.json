@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student, organizer, or admin profile stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching the document key." },
+        "fullName": { "type": "string", "description": "Full display name of the user." },
+        "email": { "type": "string", "description": "Verified university or Google email address." },
+        "studentId": { "type": "string", "description": "Campus student enrollment ID." },
+        "department": { "type": "string", "description": "Academic department." },
+        "course": { "type": "string", "description": "Degree program or course." },
+        "semester": { "type": "string", "description": "Current academic semester." },
+        "collegeName": { "type": "string", "description": "University or college name." },
+        "phoneNumber": { "type": "string", "description": "Contact phone number." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL or picked media URI." },
+        "interests": { "type": "array", "description": "Up to 10 event category interests for AI recommendations." },
+        "role": { "type": "string", "enum": ["student", "organizer", "admin"], "description": "Server-governed user role." },
+        "suspended": { "type": "boolean", "description": "Whether the account is suspended by admin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "fullName", "email", "studentId", "department", "course", "semester", "collegeName", "phoneNumber", "interests", "role", "suspended", "createdAt", "updatedAt"]
+    },
+    "CampusEvent": {
+      "title": "CampusEvent",
+      "description": "Campus event listing managed by organizers and admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["Technical", "Cultural", "Sports", "Workshop", "Seminar", "Hackathon", "Entrepreneurship", "Music", "Photography", "Fest", "Other"] },
+        "posterKey": { "type": "string" },
+        "venue": { "type": "string" },
+        "organizerName": { "type": "string" },
+        "organizerId": { "type": "string" },
+        "startTimeMillis": { "type": "integer" },
+        "endTimeMillis": { "type": "integer" },
+        "registrationDeadlineMillis": { "type": "integer" },
+        "capacity": { "type": "integer" },
+        "registeredCount": { "type": "integer" },
+        "checkedInCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["published", "draft", "completed", "cancelled"] },
+        "featured": { "type": "boolean" },
+        "approvalRequired": { "type": "boolean" },
+        "customQuestion": { "type": "string" },
+        "ratingSum": { "type": "integer" },
+        "ratingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "posterKey", "venue", "organizerName", "organizerId", "startTimeMillis", "endTimeMillis", "registrationDeadlineMillis", "capacity", "registeredCount", "checkedInCount", "status", "featured", "approvalRequired", "customQuestion", "ratingSum", "ratingCount", "createdAt", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Student event registration and QR ticket record.",
+      "type": "object",
+      "properties": {
+        "registrationCode": { "type": "string" },
+        "eventId": { "type": "string" },
+        "eventTitle": { "type": "string" },
+        "eventVenue": { "type": "string" },
+        "eventCategory": { "type": "string" },
+        "eventStartMillis": { "type": "integer" },
+        "organizerId": { "type": "string" },
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentEmail": { "type": "string" },
+        "studentId": { "type": "string" },
+        "department": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "customAnswer": { "type": "string" },
+        "status": { "type": "string", "enum": ["confirmed", "pending", "cancelled", "rejected", "attended"] },
+        "qrToken": { "type": "string" },
+        "checkedIn": { "type": "boolean" },
+        "checkedInMillis": { "type": "integer" },
+        "feedbackRating": { "type": "integer" },
+        "feedbackComment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["registrationCode", "eventId", "eventTitle", "eventVenue", "eventCategory", "eventStartMillis", "organizerId", "userId", "studentName", "studentEmail", "studentId", "department", "phoneNumber", "customAnswer", "status", "qrToken", "checkedIn", "checkedInMillis", "feedbackRating", "feedbackComment", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["registration", "cancellation", "reminder", "announcement", "checkin"] },
+        "eventId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "eventId", "read", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Campus-wide or event-specific announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "eventId": { "type": "string" },
+        "eventTitle": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "priority": { "type": "string", "enum": ["normal", "urgent", "featured"] },
+        "visibility": { "type": "string", "enum": ["campus"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "eventId", "eventTitle", "authorId", "authorName", "priority", "visibility", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "QR ticket check-in log.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string" },
+        "eventTitle": { "type": "string" },
+        "registrationId": { "type": "string" },
+        "userId": { "type": "string" },
+        "organizerId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentId": { "type": "string" },
+        "checkedInBy": { "type": "string" },
+        "checkedInAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "eventTitle", "registrationId", "userId", "organizerId", "studentName", "studentId", "checkedInBy", "checkedInAt"]
+    },
+    "RoleRecord": {
+      "title": "RoleRecord",
+      "description": "Trusted organizer or admin authorization document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "department": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "department", "active", "createdAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "User-saved event bookmark.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles isolated by userId or admin."
+    },
+    "/users/{userId}/bookmarks/{eventId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Student event bookmarks."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CampusEvent" },
+      "description": "Campus events collection."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Event registrations with deterministic reg_{eventId}_{userId} keys."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User-scoped notifications."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Campus announcements."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "QR verification attendance logs."
+    },
+    "/organizers/{uid}": {
+      "schema": { "$ref": "#/entities/RoleRecord" },
+      "description": "Admin-managed event organizers."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/RoleRecord" },
+      "description": "System administrators."
+    }
+  }
+}
